@@ -1,52 +1,37 @@
-# PF-Project
-# Intellectopia Quiz Game
+# PF-Project: Intellectopia Quiz Game
 
-Intellectopia is a simple console-based quiz game written in C.
+[![CI](https://github.com/ameemakhtr/PF-Project/actions/workflows/ci.yml/badge.svg)](https://github.com/ameemakhtr/PF-Project/actions/workflows/ci.yml)
+[![License: BSD-2-Clause](https://img.shields.io/badge/License-BSD_2--Clause-orange.svg)](./LICENSE)
 
-## Table of Contents
+Interactive console-based quiz game written in C (`intellectopia.c`) featuring dynamic CSV deck loading, Windows Win32 console colors and `.wav` voice prompts, bounded safe input parsing, and persistent score/feedback logging.
 
-- [Introduction](#introduction)
-- [Features](#features)
-- [Prerequisites](#prerequisites)
-- [Usage](#usage)
-- [Dependencies](#dependencies)
-- [Acknowledgments](#acknowledgments)
+---
 
-## Introduction
+## Included Question Decks (`Quiz Questions Files/`)
+* `pfquiz.csv` — Programming Fundamentals (C basics)
+* `crquiz.csv` — Cybersecurity Fundamentals
+* `ftquiz.csv` — Computing & Technology General Knowledge
+* `gkquiz.csv` — General Knowledge
 
-Intellectopia is a quiz game that allows users to answer a series of questions loaded from a CSV file. The game provides feedback, keeps track of the user's score, and allows them to play again.
+---
 
-## Features
+## Build & Run
 
-- Interactive console-based quiz game.
-- Dynamic loading of questions from a CSV file.
-- User-friendly interface with audio prompts.
-- Feedback collection after completing the quiz.
-- Score tracking.
-- Results saved to an output file.
-- Play again option
+### Windows (MinGW-w64 / MSYS2 GCC with Audio)
+```bash
+gcc -std=c11 -Wall -Wextra intellectopia.c -o intellectopia.exe -lwinmm
+intellectopia.exe
+```
 
-## Prerequisites
+### Linux / macOS or Silent Mode (CI / No Audio)
+```bash
+gcc -std=c11 -Wall -Wextra intellectopia.c -o intellectopia
+./intellectopia --silent
+```
 
-- Windows operating system
-- C compiler (e.g., GCC)
+When prompted for the CSV filename, enter either a deck name directly (e.g., `pfquiz.csv`) or a path (e.g., `Quiz Questions Files/pfquiz.csv`).
 
-## Usage
-
-1. Enter your name when prompted.
-2. Provide the CSV file name (e.g., questions.csv).
-3. Answer the quiz questions by selecting options (A/B/C/D).
-4. Receive feedback and see your score at the end.
-5. Provide feedback on the quiz.
-5. Optionally, play again.
-
-## Dependencies
-
-- Windows API (for console colors and audio)
-- Standard C libraries: `stdio.h`, `stdlib.h`, `string.h`, `windows.h`
+---
 
 ## Acknowledgments
-
-- Sound files obtained from TTSMAKER (https://ttsmaker.com/).
-
-Feel free to contribute, report issues, or suggest improvements!
+* Voice prompt assets in `Audio Files/` generated via TTSMaker.

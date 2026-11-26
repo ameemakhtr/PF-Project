@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile with strict warnings
+        run: gcc -std=c11 -Wall -Wextra -Werror intellectopia.c -o intellectopia
+
+      - name: Smoke test CLI help and automated quiz run
+        run: |
+          ./intellectopia --help
+          printf "CI_Player\npfquiz.csv\nA\nA\nD\nA\nA\nA\nB\nA\nB\nC\nGreat quiz\nN\n" | ./intellectopia --silent
+          grep -q "Score: 10/10" quiz_results.txt
+          rm -f intellectopia quiz_results.txt

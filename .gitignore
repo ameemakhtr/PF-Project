@@ -1,0 +1,14 @@
+# Compiled binaries and build objects
+*.exe
+*.out
+*.o
+*.obj
+
+# Runtime output
+quiz_results.txt
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
